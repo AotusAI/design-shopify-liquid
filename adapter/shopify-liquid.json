@@ -1,0 +1,87 @@
+{
+  "id": "shopify-liquid",
+  "name": "Shopify (Liquid themes)",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Shopify Online Store 2.0 themes with sections and blocks.",
+  "detect": {
+    "files": [
+      "config/settings_schema.json",
+      "layout/theme.liquid",
+      "sections/*.liquid"
+    ],
+    "requireFiles": [
+      "layout/theme.liquid"
+    ],
+    "weights": {
+      "file": 0.35
+    }
+  },
+  "devServer": {
+    "command": "shopify theme dev",
+    "url": "http://127.0.0.1:9292",
+    "timeoutSec": 180
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "shopify-section"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "sections/*.liquid",
+      "snippets/*.liquid",
+      "blocks/*.liquid"
+    ],
+    "exclude": [],
+    "kind": "shopify-section"
+  },
+  "styling": [
+    {
+      "glob": "*.liquid",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "assets/base.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "**/*.liquid"
+    ]
+  },
+  "readOnly": [
+    {
+      "glob": "config/settings_data.json",
+      "message": "Merchant settings are changed in the Shopify theme editor, not from Design Mode."
+    },
+    {
+      "glob": "templates/*.json",
+      "message": "Template JSON is the merchant's layout; change it in the Shopify theme editor."
+    }
+  ],
+  "promote": {
+    "routeFile": "sections/{kebab}.liquid",
+    "indexFile": "sections/main-home.liquid",
+    "componentFile": "snippets/{kebab}.liquid",
+    "assetDir": "assets/",
+    "assetUrl": "{{ '{file}' | asset_url }}",
+    "fontDir": "assets/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/fonts.css",
+    "motion": "css",
+    "rules": "Write a section with a {% schema %} that exposes the editable text and images as settings, and presets so merchants can add it. Use {{ 'file' | asset_url }} for assets. Do not change templates/*.json."
+  },
+  "editRulesFile": "skills/shopify-liquid-design/SKILL.md"
+}

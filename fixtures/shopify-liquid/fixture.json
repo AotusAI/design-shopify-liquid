@@ -1,0 +1,18 @@
+{
+  "adapter": "shopify-liquid",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "sections/main-product.liquid:1"
+        },
+        {
+          "id": "price",
+          "expect": "sections/main-product.liquid:1"
+        }
+      ]
+    }
+  ]
+}
