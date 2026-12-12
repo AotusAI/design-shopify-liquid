@@ -14,5 +14,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "config/settings_schema.json": "[\n  { \"name\": \"theme_info\" }\n]\n",
+    "layout/theme.liquid": "<!doctype html>\n<html>\n<body>{{ content_for_layout }}</body>\n</html>\n",
+    "sections/main-product.liquid": "<div class=\"product\">\n  {{ product.title }}\n</div>\n{% schema %}{\"name\": \"Product\"}{% endschema %}\n",
+    "snippets/price.liquid": "<span>{{ price | money }}</span>\n"
+  },
+  "production": {
+    "sections/main-product.liquid": "<div class=\"product\">\n  {{ product.title }}\n</div>\n"
+  },
+  "rendered": {
+    "index.html": "<div data-shopify-editor-section='{\"id\":\"main\",\"type\":\"main-product\",\"disabled\":false}'><div class=\"product\"><h1 id=\"title\">Shirt</h1><span id=\"price\">$20</span></div></div>\n"
+  }
 }
